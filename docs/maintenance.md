@@ -42,6 +42,10 @@ easy to read that as an instruction. Bumping it to the current minor would drop 
 still on an earlier Hono 4.x for no benefit: the dev pin is what our tests run against, and the peer
 range is a compatibility promise. Verify with `git diff package.json` after any update.
 
+## `overrides.postcss` floor
+
+`tsup` lists `postcss` as an optional peer; no in-major tsup release moves it (tsup 9 is a major, held with TypeScript), and 8.5.6 carries GHSA-6g55-p6wh-862q and GHSA-r28c-9q8g-f849. The override floor keeps the patched line and bun no longer installs it. Raise the floor on the next postcss advisory; drop the override once `tsup` is bumped.
+
 ## HOLD: TypeScript stays on 5.x
 
 **Blocked by `tsup`, not by our code.** Verified 2026-08-05 against `tsup@8.5.1`. Our source is clean
